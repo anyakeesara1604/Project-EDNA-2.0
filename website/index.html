@@ -10,6 +10,23 @@
 
 <body>
 
+    <nav class="navbar">
+
+        <a href="#" class="nav-logo">EDNA<span>.</span></a>
+
+        <div class="nav-links">
+            <a href="#mission">MISSION</a>
+            <a href="#settlement">SETTLEMENT</a>
+            <a href="#psyche">RESOURCES</a>
+            <a href="#life">LIFE</a>
+        </div>
+
+        <a href="#settlement" class="nav-explore">
+            EXPLORE <span>↗</span>
+        </a>
+
+    </nav>
+
     <div class="hero">
 
         <div class="orbit-line"></div>
@@ -180,15 +197,141 @@
         <div class="explain">
             <h3>A WORLD MADE OF METAL.</h3>
             <p>
-                16 Psyche lies in the main asteroid belt between Mars and Jupiter.
-                Its unusual metallic composition makes it a fascinating target
-                for exploration and a potential resource for EDNA.
+                16 Psyche lies in the main asteroid belt between Mars and Jupiter. Unlike typical rocky asteroids, it is
+                believed to contain significant amounts of metal, including iron and nickel. These resources make it an
+                intriguing target for exploration and a potential source of materials for building and sustaining future
+                settlements like EDNA.
             </p>
         </div>
 
+        <p class="part">02 / THE MINING OPERATION</p>
+
+        <div class="sirius-layout">
+
+            <div class="sirius-img">
+                <img src="image2.png" alt="Sirius autonomous asteroid mining spacecraft">
+            </div>
+
+            <div class="sirius-txt">
+
+                <h2>MEET SIRIUS.</h2>
+
+                <div class="sirius-steps">
+
+                    <div class="sirius-step">
+                        <div>
+                            <h3>01. JOURNEY TO PSYCHE</h3>
+                            <p>
+                                Powered by ion propulsion, Sirius travels
+                                from Earth's orbit to asteroid 16 Psyche.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="sirius-step">
+                        <div>
+                            <h3>02. RESOURCE EXTRACTION</h3>
+                            <p>
+                                At Psyche, Sirius extracts and refines
+                                valuable materials from the asteroid.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="sirius-step">
+                        <div>
+                            <h3>03. MATERIAL TRANSPORT</h3>
+                            <p>
+                                Refined materials are sent toward Earth's
+                                orbit in pods using electromagnetic catapults,
+                                supplying the construction of EDNA.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
 
 
     </section>
+
+
+    <section class="sections" id="construction">
+
+        <!-- Section heading -->
+        <p class="section-label">04 / CONSTRUCTION</p>
+
+        <h2>BUILDING EDNA.</h2>
+
+        <p class="section-intro">
+            From a central framework to a fully assembled orbital settlement.
+        </p>
+
+
+        <!-- Construction slideshow -->
+        <div class="construction-showcase">
+
+            <!-- Previous stage button -->
+            <button class="stage-arrow prev-arrow" id="prev-stage">
+                &#10094;
+            </button>
+
+
+            <!-- Main display area -->
+            <div class="construction-display">
+
+                <!-- Stage image -->
+                <div class="construction-visual">
+                    <img id="stage-image" src="phase-1.jpg" alt="EDNA construction stage 1">
+                </div>
+
+
+                <!-- Stage information -->
+                <div class="stage-info">
+
+                    <p class="stage-number" id="stage-number">
+                        01 / 05
+                    </p>
+
+                    <h3 id="stage-title">
+                        THE CENTRAL CYLINDER
+                    </h3>
+
+                    <p id="stage-description">
+                        The construction of EDNA begins with its central
+                        cylindrical structure, forming the foundation
+                        for the settlement.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Next stage button -->
+            <button class="stage-arrow next-arrow" id="next-stage">
+                &#10095;
+            </button>
+
+        </div>
+
+
+        <!-- Stage progress indicators -->
+        <div class="stage-progress">
+
+            <span class="stage-indicator active" data-stage="0"></span>
+            <span class="stage-indicator" data-stage="1"></span>
+            <span class="stage-indicator" data-stage="2"></span>
+            <span class="stage-indicator" data-stage="3"></span>
+            <span class="stage-indicator" data-stage="4"></span>
+
+        </div>
+
+    </section>
+
 
     <script src="script.js"></script>
 

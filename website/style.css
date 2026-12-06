@@ -30,10 +30,72 @@ body {
   font-family: Arial, sans-serif;
 }
 
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  width: 90%;
+  left: 5%;
+  top: 8px;
+  background: rgb(9, 15, 29);
+  border: 1.5px solid #89785d;
+  border-radius: 28px;
+  padding: 13px;
+  z-index: 1000;
+  box-shadow: 0 8px 25px rgba(90, 89, 55, 0.35);
+}
+
+.nav-logo {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #f5f7fa;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #aab3c2;
+  font-family: "Sora", sans-serif;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #c5a878;
+  cursor: pointer;
+}
+
+.nav-explore {
+  color: #c5a878;
+  font-size: 18px;
+  text-decoration: none;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 600;
+}
+
+.nav-explore span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+  margin-left: -4px;
+}
+
+.nav-explore:hover span {
+  transform: rotate(45deg);
+}
+
 .hero {
   min-height: 75vh;
 
-  padding-top: 80px;
+  padding-top: 130px;
 
   display: flex;
 
@@ -64,10 +126,12 @@ body {
   letter-spacing: 2px;
 
   margin-top: 15px;
+
+  color: #cfbfa6;
 }
 
 .hero .description {
-  font-size: 17px;
+  font-size: 17.5px;
 
   color: #7e8da1;
 
@@ -75,7 +139,7 @@ body {
 
   line-height: 1.6;
 
-  margin-top: 10px;
+  margin-top: 15px;
 }
 
 .hero button {
@@ -111,7 +175,7 @@ body {
 
   gap: 70px;
 
-  margin-top: 80px;
+  margin-top: 90px;
 
   width: 100%;
 }
@@ -147,13 +211,13 @@ body {
 
   width: 1000px;
 
-  height: 190px;
+  height: 180px;
 
-  border: 1px solid rgba(192, 143, 71, 0.237);
+  border: 3px solid rgba(192, 143, 71, 0.237);
 
   border-radius: 50%;
 
-  top: 120px;
+  top: 160px;
 
   transform: rotate(-8deg);
 
@@ -218,7 +282,8 @@ body {
 #mission h2,
 #settlement h2,
 #life h2,
-#psyche h2 {
+#psyche h2,
+#construction h2 {
   font-family: "Barlow Condensed", sans-serif;
   font-size: 64px;
   font-weight: 500;
@@ -226,7 +291,8 @@ body {
   margin: 0;
 }
 
-#mission .mission-intro {
+#mission .mission-intro,
+.section-intro {
   font-family: "Sora", sans-serif;
 
   font-size: 20px;
@@ -843,19 +909,166 @@ body {
   line-height: 1.6;
 }
 
-.explain{
+.explain {
   font-family: "Sora";
   font-size: 16px;
   line-height: 1.7;
-  color: #c2c6cc;
-  width: 70%;
-  margin-top: 40px;
+  color: #cfd0d3;
+  width: 100%;
+  margin-top: 25px;
 }
 
-.part{
-  font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+.explain h3 {
+  font-family: "Barlow Condensed";
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  margin-bottom: 1px;
+}
+
+.part {
+  font-family: "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
   color: #d6b98c;
   margin-top: 50px;
   font-size: large;
   letter-spacing: 2px;
+}
+
+.sirius-layout {
+  display: flex;
+  gap: 35px;
+}
+
+.sirius-img {
+  width: 65%;
+}
+
+.sirius-txt {
+  width: 45%;
+}
+
+.sirius-img img {
+  width: 100%;
+}
+
+.sirius-step h3 {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-bottom: 3px;
+}
+
+.sirius-step p {
+  font-family: "Sora", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #acb3bd;
+  border-left: 1px solid #89785d;
+  padding-left: 18px;
+}
+
+.construction-showcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 60px;
+}
+
+.construction-display {
+  display: flex;
+  flex: 1;
+  gap: 35px;
+}
+
+.construction-visual {
+  flex: 0 0 70%;
+}
+
+.stage-info {
+  flex: 1;
+  min-width: 0;
+}
+.construction-visual img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  box-shadow: 0 0 25px rgba(55, 150, 220, 0.25);
+  border-radius: 8px;
+}
+
+.stage-number {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #cfbfa6;
+  margin-bottom: 20px;
+}
+
+.stage-info h3 {
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: 36px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  margin-bottom: 18px;
+}
+
+.stage-info p:not(.stage-number) {
+  font-family: "Sora", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: #b8b8b8;
+}
+
+.stage-arrow {
+  background: transparent;
+  border: 1px solid #cfbfa6;
+  color: #cfbfa6;
+  font-size: 20px;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.stage-arrow:hover {
+  background: #d9ba81;
+  color: #0e152c;
+}
+
+.stage-progress {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.stage-indicator {
+  width: 35px;
+  height: 3px;
+  background: #454545;
+  transition: 0.3s ease;
+}
+
+.stage-indicator.active {
+  background: #cfbfa6;
+  width: 55px;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.slide-in {
+    animation: slideIn 0.7s ease forwards;
 }
