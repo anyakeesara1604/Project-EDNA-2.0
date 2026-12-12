@@ -43,7 +43,7 @@ body {
   box-sizing: border-box;
   position: sticky;
   width: 90%;
-  left: 5%;
+  margin: 8px auto 0;
   top: 8px;
   background: rgb(9, 15, 29);
   border: 1.5px solid #89785d;
@@ -291,8 +291,10 @@ body {
    SHARED SECTION LAYOUT & SECTION 01 (MISSION)
    ========================================== */
 .sections {
+  box-sizing: border-box;
   padding: 60px 10%;
   scroll-margin-top: 80px;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -2079,7 +2081,6 @@ body {
 @media (max-width: 1200px) {
   .navbar {
     width: 94%;
-    left: 3%;
     padding: 12px 18px;
   }
 
@@ -2160,12 +2161,7 @@ body {
   }
 
   .earth {
-    position: relative;
-    right: auto;
-    top: auto;
-    margin: 40px auto 0;
-    width: 190px;
-    height: 190px;
+    display: none;
   }
 
   .mission-reasons {
@@ -2269,10 +2265,25 @@ body {
   .economics-layout {
     grid-template-columns: 1fr;
   }
+
+  .gravity-card,
+  .zone-card,
+  .material-card,
+  .economics-column,
+  .life-card,
+  .operation-content,
+  .sirius-txt {
+    min-width: 0;
+    box-sizing: border-box;
+  }
 }
 
 /* 3. Standard Tablets (<= 768px) */
 @media (max-width: 768px) {
+  .orbit-line {
+    display: none;
+  }
+
   .hero h1 {
     font-size: 54px;
     letter-spacing: 5px;
@@ -2469,6 +2480,11 @@ body {
     padding: 22px 18px;
   }
 
+  .cost-info,
+  .agri-info {
+    gap: 12px;
+  }
+
   .total-amount {
     font-size: 50px;
   }
@@ -2491,7 +2507,6 @@ body {
 @media (max-width: 380px) {
   .navbar {
     width: 96%;
-    left: 2%;
     padding: 10px 14px;
   }
 
