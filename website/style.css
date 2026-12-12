@@ -11,10 +11,12 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
 
   min-height: 100vh;
 
@@ -97,6 +99,24 @@ body {
   transform: rotate(45deg);
 }
 
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nav-toggle {
+  display: none;
+  background: transparent;
+  border: 1px solid rgba(214, 185, 140, 0.45);
+  color: #d6b98c;
+  font-size: 18px;
+  line-height: 1;
+  padding: 7px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
 /* ==========================================
    HERO SECTION & STATS
    ========================================== */
@@ -104,6 +124,7 @@ body {
   min-height: calc(100vh - 90px);
   box-sizing: border-box;
   padding: 40px 10%;
+  overflow: hidden;
 
   display: flex;
 
@@ -217,7 +238,7 @@ body {
 .orbit-line {
   position: absolute;
 
-  width: 1000px;
+  width: min(1000px, 92vw);
 
   height: 180px;
 
@@ -2045,5 +2066,497 @@ body {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+/* ==========================================
+   RESPONSIVE MEDIA QUERIES
+   Covers: <= 1200px (congested laptop), <= 960px (tablet transition),
+   <= 768px (Tablet), <= 600px (Mobile 390px), <= 380px (Small Mobile 320px)
+   ========================================== */
+
+/* 1. Large Tablets & Smaller Laptops (fixes congestion starting ~1138px) */
+@media (max-width: 1200px) {
+  .navbar {
+    width: 94%;
+    left: 3%;
+    padding: 12px 18px;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 0.8px;
+  }
+
+  .sections {
+    padding: 55px 6%;
+  }
+
+  #mission .mission-intro {
+    max-width: 60%;
+  }
+
+  .earth {
+    width: 200px;
+    height: 200px;
+    right: 6%;
+    top: 75px;
+  }
+
+  .materials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sirius-layout {
+    gap: 28px;
+  }
+
+  .construction-visual {
+    flex: 0 0 60%;
+  }
+}
+
+/* 2. Tablets & Landscape Phones (<= 960px): stack columns & enable hamburger menu */
+@media (max-width: 960px) {
+  .navbar {
+    position: sticky;
+    flex-wrap: wrap;
+    border-radius: 20px;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    width: 100%;
+    order: 3;
+    gap: 12px;
+    padding: 16px 6px 6px;
+    margin-top: 12px;
+    border-top: 1px solid rgba(137, 120, 93, 0.35);
+    text-align: center;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+    padding: 6px 0;
+  }
+
+  #mission .mission-intro {
+    max-width: 100%;
+  }
+
+  .earth {
+    position: relative;
+    right: auto;
+    top: auto;
+    margin: 40px auto 0;
+    width: 190px;
+    height: 190px;
+  }
+
+  .mission-reasons {
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 45px;
+  }
+
+  .mission-reasons .reason {
+    min-height: auto;
+    padding: 26px;
+  }
+
+  .gravity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settlement-zones {
+    grid-template-columns: 1fr;
+  }
+
+  .sirius-layout {
+    flex-direction: column;
+  }
+
+  .sirius-img img {
+    height: 340px;
+  }
+
+  .construction-display {
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .construction-visual {
+    flex: none;
+    width: 100%;
+  }
+
+  .construction-visual img {
+    height: 320px;
+  }
+
+  /* Sustaining Life becomes a single-column tap accordion on tablet/mobile */
+  .life-support-grid,
+  .life-support-grid.is-expanded {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .life-card,
+  .life-support-grid.is-expanded .life-card.is-active,
+  .life-support-grid.is-expanded .life-card:not(.is-active) {
+    grid-column: 1;
+    grid-row: auto;
+    min-height: 220px;
+    height: auto;
+    padding: 26px;
+  }
+
+  .life-support-grid.is-expanded .life-card.is-active h3 {
+    font-size: 32px;
+  }
+
+  .life-support-grid.is-expanded .life-card:not(.is-active) h3 {
+    font-size: 28px;
+  }
+
+  .operation-block,
+  .operation-block:nth-of-type(odd) {
+    flex-direction: column;
+    gap: 24px;
+    padding: 22px;
+  }
+
+  .operation-image {
+    width: 100%;
+  }
+
+  .operation-image img {
+    height: 280px;
+  }
+
+  .human-factors-container {
+    flex-direction: column;
+  }
+
+  .human-factor-card {
+    padding: 28px 24px;
+  }
+
+  .human-factor-card:not(:last-child) {
+    border-right: none;
+    border-bottom: 1px solid rgba(137, 120, 93, 0.5);
+  }
+
+  .human-factor-image img {
+    height: 260px;
+  }
+
+  .economics-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 3. Standard Tablets (<= 768px) */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 54px;
+    letter-spacing: 5px;
+  }
+
+  .hero .tagline {
+    font-size: 19px;
+  }
+
+  .hero .stats {
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 50px;
+  }
+
+  .hero .stat:not(:last-child) {
+    border-right: none;
+    padding-right: 0;
+    border-bottom: 1px solid #303b4c;
+    padding-bottom: 18px;
+    width: 65%;
+  }
+
+  #mission h2,
+  #settlement h2,
+  #life h2,
+  #psyche h2,
+  #construction h2,
+  #operations h2,
+  #human-factors h2,
+  #economics h2,
+  #conclusion h2 {
+    font-size: 46px;
+  }
+
+  .settlement-diagram img {
+    margin-top: 55px;
+  }
+
+  .hotspot:hover::after {
+    width: 36px;
+  }
+
+  .hotspot-card {
+    width: 185px;
+    left: 48px;
+    padding: 12px;
+  }
+
+  .hotspot-left .hotspot-card {
+    left: auto;
+    right: 48px;
+  }
+
+  .psyche-visual {
+    height: 360px;
+  }
+
+  .psyche-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .psyche-bottom {
+    width: auto;
+    max-width: 300px;
+    left: 20px;
+    right: 20px;
+    bottom: 14px;
+  }
+
+  .conclusion-card {
+    padding: 42px 26px;
+  }
+}
+
+/* 4. Mobile Phones (<= 600px, covers 390px × 844px) */
+@media (max-width: 600px) {
+  .sections {
+    padding: 44px 20px;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 55px 20px 45px;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+    letter-spacing: 3px;
+  }
+
+  .hero .description {
+    font-size: 15.5px;
+  }
+
+  #mission h2,
+  #settlement h2,
+  #life h2,
+  #psyche h2,
+  #construction h2,
+  #operations h2,
+  #human-factors h2,
+  #economics h2,
+  #conclusion h2 {
+    font-size: 38px;
+    letter-spacing: 1px;
+  }
+
+  #mission .mission-intro,
+  .section-intro,
+  .settlement-descrip,
+  .life-intro {
+    font-size: 16.5px;
+    margin-top: 24px;
+  }
+
+  /* Keep all 5 hotspot cards safely inside the diagram on narrow mobile screens */
+  .hotspot::after {
+    display: none;
+  }
+
+  .hotspot-dot {
+    width: 14px;
+    height: 14px;
+  }
+
+  .hotspot:not(.hotspot-left) .hotspot-card {
+    left: auto;
+    right: 22px;
+    width: 165px;
+    top: -12px;
+    padding: 10px;
+  }
+
+  .hotspot-left .hotspot-card {
+    left: 22px;
+    right: auto;
+    width: 165px;
+    top: -12px;
+    padding: 10px;
+  }
+
+  .hotspot-card h4 {
+    font-size: 13px;
+  }
+
+  .hotspot-card p {
+    font-size: 11.5px;
+  }
+
+  .materials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Place prev/next buttons cleanly below the stage display on mobile */
+  .construction-showcase {
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 35px;
+  }
+
+  .construction-display {
+    flex: 0 0 100%;
+    order: 1;
+  }
+
+  .prev-arrow {
+    order: 2;
+  }
+
+  .next-arrow {
+    order: 3;
+  }
+
+  .construction-visual img {
+    height: 230px;
+  }
+
+  .sirius-img img {
+    height: 240px;
+  }
+
+  .operation-image img {
+    height: 220px;
+  }
+
+  .human-factor-image img {
+    height: 210px;
+  }
+
+  .economics-column {
+    padding: 22px 18px;
+  }
+
+  .total-amount {
+    font-size: 50px;
+  }
+
+  .conclusion-quote {
+    font-size: 17px;
+    padding: 14px 12px;
+  }
+
+  .site-footer {
+    padding: 40px 20px 35px;
+  }
+
+  .footer-links {
+    gap: 16px;
+  }
+}
+
+/* 5. Small Mobile Screens (<= 380px, covers 320px × 700px) */
+@media (max-width: 380px) {
+  .navbar {
+    width: 96%;
+    left: 2%;
+    padding: 10px 14px;
+  }
+
+  .nav-logo {
+    font-size: 24px;
+  }
+
+  .nav-explore {
+    font-size: 14px;
+  }
+
+  .sections {
+    padding: 36px 16px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+    letter-spacing: 2px;
+  }
+
+  .hero .tagline {
+    font-size: 16px;
+  }
+
+  #mission h2,
+  #settlement h2,
+  #life h2,
+  #psyche h2,
+  #construction h2,
+  #operations h2,
+  #human-factors h2,
+  #economics h2,
+  #conclusion h2 {
+    font-size: 32px;
+  }
+
+  .gravity-card,
+  .zone-card,
+  .material-card,
+  .operation-block {
+    padding: 18px 16px;
+  }
+
+  .gravity-value {
+    font-size: 40px;
+  }
+
+  .total-amount {
+    font-size: 42px;
+  }
+
+  .cost-name {
+    font-size: 13px;
+  }
+
+  .psyche-visual {
+    height: 290px;
+  }
+
+  .psyche-top {
+    top: 18px;
+    left: 16px;
+  }
+
+  .conclusion-card {
+    padding: 30px 18px;
   }
 }

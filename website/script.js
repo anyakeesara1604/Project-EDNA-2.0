@@ -1,4 +1,27 @@
 // ==========================================
+// MOBILE NAVIGATION MENU TOGGLE
+// ==========================================
+const navToggle = document.getElementById("navToggle");
+const navLinks = document.getElementById("navLinks");
+
+if (navToggle && navLinks) {
+    navToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("open");
+        navToggle.setAttribute("aria-expanded", String(isOpen));
+        navToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("open");
+            navToggle.setAttribute("aria-expanded", "false");
+            navToggle.textContent = "☰";
+        });
+    });
+}
+
+
+// ==========================================
 // HERO — EXPLORE SCROLL & STAT COUNTERS
 // ==========================================
 const residents = document.getElementById("residents")
@@ -183,9 +206,20 @@ if (lifeGrid && lifeCards.length > 0) {
     let isAnimating = false;     // Blocks accidental switches mid-slide
     let animTimer = null;
     let lastTriggerPos = null;   // Cursor position when the last switch happened
+    const mobileLifeQuery = window.matchMedia("(max-width: 900px)");
 
     function flipTo(nextActiveCard) {
         if (nextActiveCard === activeCard) return;
+
+        // On tablet/mobile (single-column stack), toggle active state smoothly without 2D FLIP scaling
+        if (mobileLifeQuery.matches) {
+            activeCard = nextActiveCard;
+            lifeGrid.classList.toggle("is-expanded", Boolean(activeCard));
+            lifeCards.forEach((card) => {
+                card.classList.toggle("is-active", card === activeCard);
+            });
+            return;
+        }
 
         // 1. FIRST: measure each card's current on-screen position BEFORE turning off transitions
         const firstRects = new Map();
@@ -245,10 +279,10 @@ if (lifeGrid && lifeCards.length > 0) {
         }, 720);
     }
 
-    // Trigger expansion when hovering/moving onto a card
+    // Trigger expansion when hovering/moving onto a card (desktop only)
     lifeCards.forEach((card) => {
         card.addEventListener("mouseenter", (event) => {
-            if (isAnimating || card === activeCard) return;
+            if (mobileLifeQuery.matches || isAnimating || card === activeCard) return;
             lastTriggerPos = { x: event.clientX, y: event.clientY };
             flipTo(card);
         });
@@ -256,7 +290,7 @@ if (lifeGrid && lifeCards.length > 0) {
         // Allows exploring the 3 stacked cards on the right once the mouse intentionally moves (>= 16px),
         // preventing another card that slid under a stationary cursor from stealing focus.
         card.addEventListener("mousemove", (event) => {
-            if (isAnimating || card === activeCard) return;
+            if (mobileLifeQuery.matches || isAnimating || card === activeCard) return;
 
             if (lastTriggerPos) {
                 const movedDist = Math.hypot(
@@ -277,8 +311,9 @@ if (lifeGrid && lifeCards.length > 0) {
         });
     });
 
-    // Leaving the entire grid always resets cleanly back to 2x2
+    // Leaving the entire grid always resets cleanly back to 2x2 on desktop
     lifeGrid.addEventListener("mouseleave", () => {
+        if (mobileLifeQuery.matches) return;
         lastTriggerPos = null;
         flipTo(null);
     });
