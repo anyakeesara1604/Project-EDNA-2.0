@@ -1,13 +1,17 @@
-
-
+// ==========================================
+// HERO — EXPLORE SCROLL & STAT COUNTERS
+// ==========================================
 const residents = document.getElementById("residents")
 const tori = document.getElementById("tori")
 const cost = document.getElementById("cost")
 const exploreBtn = document.getElementById("exploreBtn")
 
+// Smooth-scroll to the Mission section when clicking "Explore EDNA"
 exploreBtn.addEventListener("click", () => {
     document.getElementById("mission").scrollIntoView()
 })
+
+// Animates a number up from 0 to target using setInterval, then stops with clearInterval
 function countResidents() {
     let current = 0
     const target = 35000
@@ -16,9 +20,12 @@ function countResidents() {
     const timer = setInterval(() => {
 
         current = current + increment
-        residents.textContent = current
-        if (current >= 35000) {
+        if (current >= target) {
+            current = target
+            residents.textContent = current.toLocaleString()
             clearInterval(timer);
+        } else {
+            residents.textContent = Math.round(current).toLocaleString()
         }
 
     }, 20);
@@ -45,11 +52,11 @@ function countCost() {
 
     const timer = setInterval(() => {
         current = current + increment
-        cost.textContent = current.toFixed(1)
+        cost.textContent = `$${current.toFixed(1)}B`
 
         if (current >= target) {
             current = target
-            cost.textContent = current.toFixed(1)
+            cost.textContent = `$${current.toFixed(1)}B`
             clearInterval(timer)
         }
     }, 20);
@@ -60,12 +67,15 @@ countTori()
 countCost()
 
 
+// ==========================================
+// SECTION 04 — CONSTRUCTION SLIDESHOW
+// ==========================================
 const constructionStages = [
     {
         image: "phase-1.jpg",
         number: "01 / 05",
         title: "THE CENTRAL CYLINDER",
-        description: "Your description for stage 1"
+        description: "The construction of EDNA begins with its central cylindrical structure, forming the foundation for the settlement."
     },
     {
         image: "phase-2.jpg",
@@ -108,6 +118,7 @@ function showStage(index) {
     const visual = document.querySelector(".construction-visual");
     const info = document.querySelector(".stage-info");
 
+    // Remove the animation class first so we can replay it for the new stage
     visual.classList.remove("slide-in");
     info.classList.remove("slide-in");
 
@@ -118,10 +129,12 @@ function showStage(index) {
     stageTitle.textContent = stage.title;
     stageDescription.textContent = stage.description;
 
+    // Highlight only the dot that matches the active stage index
     indicators.forEach(function (indicator, i) {
         indicator.classList.toggle("active", i === index);
     });
 
+    // Reading offsetWidth forces a browser reflow so removing + re-adding .slide-in restarts the CSS animation
     void visual.offsetWidth;
 
     visual.classList.add("slide-in");
@@ -156,5 +169,180 @@ indicators.forEach(function (indicator) {
         showStage(currentStage);
     });
 });
+
+
+// ==========================================
+// SECTION 05 — SUSTAINING LIFE (FLIP GRID ANIMATION)
+// FLIP = First, Last, Invert, Play: lets CSS Grid layout changes animate smoothly.
+// ==========================================
+const lifeGrid = document.querySelector(".life-support-grid");
+const lifeCards = Array.from(document.querySelectorAll(".life-card"));
+
+if (lifeGrid && lifeCards.length > 0) {
+    let activeCard = null;       // Currently expanded card (null = 2x2 grid)
+    let isAnimating = false;     // Blocks accidental switches mid-slide
+    let animTimer = null;
+    let lastTriggerPos = null;   // Cursor position when the last switch happened
+
+    function flipTo(nextActiveCard) {
+        if (nextActiveCard === activeCard) return;
+
+        // 1. FIRST: measure each card's current on-screen position BEFORE turning off transitions
+        const firstRects = new Map();
+        lifeCards.forEach((card) => {
+            firstRects.set(card, card.getBoundingClientRect());
+        });
+        lifeCards.forEach((card) => {
+            card.style.transition = "none";
+        });
+
+        // Switch CSS classes to move the cards into their new CSS Grid layout
+        activeCard = nextActiveCard;
+        if (activeCard) {
+            lifeGrid.classList.add("is-expanded");
+            lifeCards.forEach((card) => {
+                card.classList.toggle("is-active", card === activeCard);
+            });
+        } else {
+            lifeGrid.classList.remove("is-expanded");
+            lifeCards.forEach((card) => {
+                card.classList.remove("is-active");
+            });
+        }
+
+        // 2. LAST & INVERT: measure new positions and pull cards back to their old positions via transform
+        lifeCards.forEach((card) => {
+            const first = firstRects.get(card);
+            const last = card.getBoundingClientRect();
+
+            const dx = first.left - last.left;
+            const dy = first.top - last.top;
+            const sx = first.width / last.width;
+            const sy = first.height / last.height;
+
+            card.style.transform = `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`;
+        });
+
+        // Force browser reflow so the starting inverted frame is painted before animating
+        void lifeGrid.offsetHeight;
+
+        // 3. PLAY: animate transform back to "none" so every card glides smoothly to its target slot
+        isAnimating = true;
+        clearTimeout(animTimer);
+
+        lifeCards.forEach((card) => {
+            card.style.transition = "transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease, border-color 0.5s ease";
+            card.style.transform = "none";
+        });
+
+        // Clean up inline styles after the 700ms animation completes
+        animTimer = setTimeout(() => {
+            isAnimating = false;
+            lifeCards.forEach((card) => {
+                card.style.transition = "";
+                card.style.transform = "";
+            });
+        }, 720);
+    }
+
+    // Trigger expansion when hovering/moving onto a card
+    lifeCards.forEach((card) => {
+        card.addEventListener("mouseenter", (event) => {
+            if (isAnimating || card === activeCard) return;
+            lastTriggerPos = { x: event.clientX, y: event.clientY };
+            flipTo(card);
+        });
+
+        // Allows exploring the 3 stacked cards on the right once the mouse intentionally moves (>= 16px),
+        // preventing another card that slid under a stationary cursor from stealing focus.
+        card.addEventListener("mousemove", (event) => {
+            if (isAnimating || card === activeCard) return;
+
+            if (lastTriggerPos) {
+                const movedDist = Math.hypot(
+                    event.clientX - lastTriggerPos.x,
+                    event.clientY - lastTriggerPos.y
+                );
+                if (movedDist < 16) return;
+            }
+
+            lastTriggerPos = { x: event.clientX, y: event.clientY };
+            flipTo(card);
+        });
+
+        // Touch / click fallback for mobile or trackpad taps
+        card.addEventListener("click", () => {
+            lastTriggerPos = null;
+            flipTo(card === activeCard ? null : card);
+        });
+    });
+
+    // Leaving the entire grid always resets cleanly back to 2x2
+    lifeGrid.addEventListener("mouseleave", () => {
+        lastTriggerPos = null;
+        flipTo(null);
+    });
+}
+
+
+// ==========================================
+// SCROLL FADE-IN REVEAL (IntersectionObserver)
+// Watches elements as you scroll and fades them in smoothly once they enter the screen.
+// ==========================================
+const revealTargets = document.querySelectorAll([
+    ".section-heading",
+    ".sections > .section-label",
+    ".sections > h2",
+    ".sections > .section-subtitle",
+    ".mission-intro",
+    ".reason",
+    ".earth",
+    ".settlement-descrip",
+    ".settlement-diagram",
+    ".gravity-card",
+    ".zone-card",
+    ".psyche-visual",
+    ".explain",
+    ".sirius-layout",
+    ".section-intro",
+    ".construction-showcase",
+    ".material-card",
+    ".life-intro",
+    ".life-support-grid",
+    ".operation-block",
+    ".human-factors-container",
+    ".economics-total",
+    ".economics-column",
+    ".conclusion-card"
+].join(", "));
+
+if (revealTargets.length > 0 && "IntersectionObserver" in window) {
+    revealTargets.forEach((el) => {
+        el.classList.add("reveal");
+    });
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+
+            const el = entry.target;
+            el.classList.add("is-visible");
+            observer.unobserve(el);
+
+            // Clean up reveal classes after the 700ms animation finishes so card hover transforms work freely
+            setTimeout(() => {
+                el.classList.remove("reveal", "is-visible");
+            }, 750);
+        });
+    }, {
+        threshold: 0.08,
+        rootMargin: "0px 0px -70px 0px"
+    });
+
+    // Wait one animation frame so browsers paint opacity: 0 before observing elements near the fold
+    requestAnimationFrame(() => {
+        revealTargets.forEach((el) => revealObserver.observe(el));
+    });
+}
 
 

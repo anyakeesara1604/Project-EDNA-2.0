@@ -10,6 +10,9 @@
 
 <body>
 
+    <!-- ========================
+         NAVIGATION BAR
+         ======================== -->
     <nav class="navbar">
 
         <a href="#" class="nav-logo">EDNA<span>.</span></a>
@@ -18,7 +21,11 @@
             <a href="#mission">MISSION</a>
             <a href="#settlement">SETTLEMENT</a>
             <a href="#psyche">RESOURCES</a>
+            <a href="#construction">CONSTRUCTION</a>
             <a href="#life">LIFE</a>
+            <a href="#operations">OPERATIONS</a>
+            <a href="#human-factors">SOCIETY</a>
+            <a href="#economics">ECONOMICS</a>
         </div>
 
         <a href="#settlement" class="nav-explore">
@@ -27,6 +34,9 @@
 
     </nav>
 
+    <!-- ========================
+         HERO SECTION
+         ======================== -->
     <div class="hero">
 
         <div class="orbit-line"></div>
@@ -36,6 +46,7 @@
         <p class="description">A self-sustaining orbital settlement designed for life beyond Earth.</p>
         <button id="exploreBtn">Explore EDNA <span>→</span></button>
 
+        <!-- Key numbers animated on load by script.js -->
         <div class="stats">
             <div class="stat">
                 <span class="stat-value" id="residents">35,000</span>
@@ -53,6 +64,7 @@
             </div>
         </div>
 
+        <!-- Decorative twinkling stars positioned via .star-1 to .star-9 in CSS -->
         <div class="star star-1">✦</div>
         <div class="star star-2">·</div>
         <div class="star star-3">✦</div>
@@ -65,6 +77,9 @@
 
     </div>
 
+    <!-- ========================
+         SECTION 01 — MISSION
+         ======================== -->
     <section id="mission" class="sections">
 
         <p class="section-label">01 / MISSION</p>
@@ -107,10 +122,14 @@
 
         </div>
 
+        <!-- Rotating Earth visual (styled and animated purely in CSS) -->
         <div class="earth"></div>
 
     </section>
 
+    <!-- ========================
+         SECTION 02 — SETTLEMENT
+         ======================== -->
     <section id="settlement" class="sections">
 
         <p class="section-label">02 / THE SETTLEMENT</p>
@@ -126,6 +145,8 @@
             to create a permanent home beyond Earth.
         </p>
 
+        <!-- Interactive diagram: each .hotspot dot reveals a .hotspot-card on hover.
+             Add .hotspot-left when the card should open to the left instead of right. -->
         <div class="settlement-diagram">
 
             <img src="edna-render.jpg" alt="EDNA Space Settlement Render">
@@ -172,8 +193,107 @@
 
         </div>
 
+        <!-- Artificial Gravity & Habitat Specs (Chapter 3.2 of Edna_Final.docx) -->
+        <div class="settlement-specs">
+            <p class="part">01 / ARTIFICIAL GRAVITY &amp; ROTATION</p>
+
+            <div class="gravity-grid">
+                <div class="gravity-card">
+                    <span class="spec-tag">INNER HYBRID TORI · 2 RINGS</span>
+                    <div class="gravity-value">0.89 G</div>
+                    <p class="spec-meta">1,000 m Radius · 0.891 RPM</p>
+                    <p class="spec-desc">
+                        Near-Earth artificial gravity keeps daily life, movement, and long-term bone and muscle health natural for residents.
+                    </p>
+                </div>
+
+                <div class="gravity-card">
+                    <span class="spec-tag">OUTER TORUS · 1 RING</span>
+                    <div class="gravity-value">0.38 G</div>
+                    <p class="spec-meta">2,534 m Radius · 0.366 RPM</p>
+                    <p class="spec-desc">
+                        Martian-level gravity makes heavy manufacturing and cargo handling far easier while conserving structural energy.
+                    </p>
+                </div>
+
+                <div class="gravity-card">
+                    <span class="spec-tag">CENTRAL MAGNETIC HUB</span>
+                    <div class="gravity-value">0 G</div>
+                    <p class="spec-meta">Frictionless Electromagnetic Bearings</p>
+                    <p class="spec-desc">
+                        Links rings spinning at different speeds, letting workers commute safely between residential and industrial gravity zones.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Agriculture Water Savings & Orbital Industries (Chapter 3.2) -->
+        <div class="settlement-zones">
+            <div class="zone-card">
+                <span class="spec-tag">02 / AGRICULTURAL TORI</span>
+                <h3>Water-Saving Cultivation</h3>
+                <p class="zone-intro">
+                    Water required to grow 1 kg of produce (such as tomatoes, lettuce, spinach, strawberries, and herbs):
+                </p>
+
+                <div class="agri-bars">
+                    <div class="agri-row">
+                        <div class="agri-info">
+                            <span>Traditional Soil Farming</span>
+                            <span class="agri-num">400 L</span>
+                        </div>
+                        <div class="agri-track">
+                            <div class="agri-fill agri-soil" style="width: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="agri-row">
+                        <div class="agri-info">
+                            <span>Hydroponics (82.5% Saved)</span>
+                            <span class="agri-num">70 L</span>
+                        </div>
+                        <div class="agri-track">
+                            <div class="agri-fill" style="width: 17.5%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="agri-row">
+                        <div class="agri-info">
+                            <span>Aeroponics (95% Saved)</span>
+                            <span class="agri-num">20 L</span>
+                        </div>
+                        <div class="agri-track">
+                            <div class="agri-fill" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="zone-card">
+                <span class="spec-tag">03 / INDUSTRIAL TORI</span>
+                <h3>Orbital Manufacturing</h3>
+                <p class="zone-intro">
+                    Two dedicated industrial tori support zero-Earth-import production across eight core sectors:
+                </p>
+
+                <div class="industry-pills">
+                    <span class="industry-pill">Information Technology</span>
+                    <span class="industry-pill">Pharmaceuticals</span>
+                    <span class="industry-pill">Consumer Electronics</span>
+                    <span class="industry-pill">Textiles</span>
+                    <span class="industry-pill">Furniture</span>
+                    <span class="industry-pill">Paper &amp; Stationery</span>
+                    <span class="industry-pill">Accessories</span>
+                    <span class="industry-pill">Printing</span>
+                </div>
+            </div>
+        </div>
+
     </section>
 
+    <!-- ========================
+         SECTION 03 — RESOURCES
+         ======================== -->
     <section id="psyche" class="sections">
 
         <p class="section-label">03 / FROM ASTEROID TO ORBIT</p>
@@ -232,27 +352,27 @@
 
                     <div class="sirius-step">
                         <div>
-                            <h3>01. JOURNEY TO PSYCHE</h3>
+                            <h3>01. JOURNEY TO PSYCHE (2044–2045)</h3>
                             <p>
-                                Powered by ion propulsion, Sirius travels
-                                from Earth's orbit to asteroid 16 Psyche.
+                                Built in Geostationary Earth Orbit (GEO) and powered by ion propulsion, Sirius launches
+                                around 2044–2045 toward asteroid 16 Psyche.
                             </p>
                         </div>
                     </div>
 
                     <div class="sirius-step">
                         <div>
-                            <h3>02. RESOURCE EXTRACTION</h3>
+                            <h3>02. RESOURCE EXTRACTION (2050–2051)</h3>
                             <p>
-                                At Psyche, Sirius extracts and refines
-                                valuable materials from the asteroid.
+                                Arriving in the main asteroid belt by 2050–2051, Sirius extracts and refines
+                                valuable metals from Psyche's fractured rubble-pile surface.
                             </p>
                         </div>
                     </div>
 
                     <div class="sirius-step">
                         <div>
-                            <h3>03. MATERIAL TRANSPORT</h3>
+                            <h3>03. MATERIAL TRANSPORT (2051+)</h3>
                             <p>
                                 Refined materials are sent toward Earth's
                                 orbit in pods using electromagnetic catapults,
@@ -271,6 +391,9 @@
     </section>
 
 
+    <!-- ========================
+         SECTION 04 — CONSTRUCTION
+         ======================== -->
     <section class="sections" id="construction">
 
         <!-- Section heading -->
@@ -346,10 +469,52 @@
 
         </div>
 
+        <!-- Hull & structural materials (Chapter 3.4 of Edna_Final.docx) -->
+        <div class="construction-materials">
+            <p class="part">MATERIALS USED IN CONSTRUCTION</p>
+            <p class="materials-intro">
+                Rather than building a single monolithic shell, EDNA is assembled from layered material tiles bonded
+                onto a Titanium-11 structural frame.
+            </p>
+
+            <div class="materials-grid">
+                <div class="material-card">
+                    <span class="material-tag">OUTER TORI &amp; FRAMES</span>
+                    <h4>TITANIUM-11</h4>
+                    <p>High melting point, lightweight, and strong—forms the structural tile frames and protects the
+                        habitat tori from intense solar radiation.</p>
+                </div>
+
+                <div class="material-card">
+                    <span class="material-tag">CENTRAL SPHERE &amp; CYLINDER</span>
+                    <h4>ALUMINIUM</h4>
+                    <p>Lightweight, durable, non-magnetic, and easy to machine—used to build the central operations
+                        sphere and central spine cylinder.</p>
+                </div>
+
+                <div class="material-card">
+                    <span class="material-tag">FILTERS &amp; ELECTRONICS</span>
+                    <h4>CARBON NANOTUBES</h4>
+                    <p>Integrated into water filtration membranes, thin-film electronics, protective coatings, precision
+                        actuators, and electromagnetic shields.</p>
+                </div>
+
+                <div class="material-card">
+                    <span class="material-tag">SOLAR POWER ARRAYS</span>
+                    <h4>GALLIUM ARSENIDE</h4>
+                    <p>High-efficiency solar cells mounted across two dedicated tori (second from top and second from
+                        bottom) to power the settlement.</p>
+                </div>
+            </div>
+        </div>
+
     </section>
 
-    <!-- SECTION 05 — SUSTAINING LIFE -->
-
+    <!-- ========================
+         SECTION 05 — SUSTAINING LIFE
+         Starts as a 2x2 grid. script.js adds .is-expanded on the grid and
+         .is-active on the hovered card, which reveals each card's .life-details.
+         ======================== -->
     <section class="sections" id="life">
 
         <p class="section-label">05 / LIFE IN ORBIT</p>
@@ -377,6 +542,14 @@
                     <span class="life-number">01 / AIR</span>
                     <h3>AIR MANAGEMENT</h3>
                     <p>Oxygen generation and atmospheric control.</p>
+                    <div class="life-details">
+                        <ul>
+                            <li>Oxygen produced via water electrolysis and Vika/TGK spaceflight systems.</li>
+                            <li>M.P.P.S Hyper HEPA (99.98% efficiency) paired with OAUGDP plasma filtration.</li>
+                            <li>Artificial seasons &amp; climate regulated via thermo-acoustic cooling, thermal
+                                induction, molecular sieves, and Climate-Controlled Biome misting systems.</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
@@ -385,6 +558,16 @@
                     <span class="life-number">02 / WATER</span>
                     <h3>WATER MANAGEMENT</h3>
                     <p>Purification, recovery and storage.</p>
+                    <div class="life-details">
+                        <ul>
+                            <li>3-stage black-water recycling using centrifugation, aerobic aeration, and
+                                electrode-ionization to strip impurities and heavy metals.</li>
+                            <li>Recovered wastewater is routed directly to hydroponic and aeroponic agricultural tori.
+                            </li>
+                            <li>Stored across 12 heated 510 L life-support tanks equipped with integrated virus
+                                scanners.</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
@@ -393,6 +576,16 @@
                     <span class="life-number">03 / WASTE</span>
                     <h3>WASTE MANAGEMENT</h3>
                     <p>Resource recovery and recycling.</p>
+                    <div class="life-details">
+                        <ul>
+                            <li>Solid and liquid waste piped from residential tori directly to the central HWWMB
+                                separation unit.</li>
+                            <li>Biodegradable matter is converted into manure and bio-fertilizers for kitchen and home
+                                gardens.</li>
+                            <li>Non-biodegradable waste undergoes thermal depolymerization under intense heat and
+                                pressure to produce crude oil and glass.</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
@@ -401,12 +594,365 @@
                     <span class="life-number">04 / ENERGY</span>
                     <h3>ENERGY GENERATION</h3>
                     <p>Solar power for an independent settlement.</p>
+                    <div class="life-details">
+                        <ul>
+                            <li>Powered by Photon Enhanced Thermionic Emission (PETE) panels and Gallium Arsenide solar
+                                cells on two dedicated tori.</li>
+                            <li>Supplies continuous electricity to all habitats, life-support loops, and electric
+                                transit systems.</li>
+                            <li>Surplus power is beamed as microwaves via Solar Power Satellites (192,201 km &amp;
+                                geostationary relay) to two Earth ground stations.</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 
         </div>
 
     </section>
+
+    <!-- SECTION 06: OPERATIONS & PROTECTION -->
+    <section id="operations" class="sections">
+
+        <div class="section-heading">
+            <p class="section-label">06 / OPERATIONS</p>
+
+            <h2>OPERATIONS & PROTECTION</h2>
+            <p class="section-subtitle">Keeping EDNA safe, connected and alive.</p>
+
+        </div>
+
+        <!-- RADIATION PROTECTION -->
+        <div class="operation-block">
+            <div class="operation-image">
+                <img src="radiation.jpg" alt="Radiation protection">
+            </div>
+
+            <div class="operation-content">
+                <span class="operation-number">01 / RADIATION</span>
+                <h3>Radiation Protection</h3>
+                <ul>
+                    <li>Multi-layer shielding using advanced materials such as lunar glass, silica aerogel and
+                        transparent aluminium.</li>
+                    <li>Graded-Z shielding with copper, tin, tantalum and lead in non-illuminated areas.</li>
+                    <li>Protection against cosmic rays, solar radiation, X-rays and gamma radiation.</li>
+                    <li>Continuous radiation monitoring to track exposure and maintain safe conditions.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TRANSPORTATION -->
+        <div class="operation-block">
+            <div class="operation-image">
+                <img src="transportation.jpg" alt="Transportation systems">
+            </div>
+
+            <div class="operation-content">
+                <span class="operation-number">02 / TRANSPORT</span>
+                <h3>Moving Around EDNA</h3>
+                <ul>
+                    <li>Maglev trains travel along the inner spine of each torus.</li>
+                    <li>Autonomous electric pods provide convenient personal transportation.</li>
+                    <li>Dedicated pathways support electric bicycles.</li>
+                    <li>High-speed elevators connect the rotating habitats to the central zero-gravity hub.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- RECREATION -->
+        <div class="operation-block">
+            <div class="operation-image">
+                <img src="recreation.jpg" alt="Recreation facilities">
+            </div>
+
+            <div class="operation-content">
+                <span class="operation-number">03 / RECREATION</span>
+                <h3>Life Beyond Work</h3>
+                <ul>
+                    <li>Omni-directional treadmills with VR glasses for immersive exercise.</li>
+                    <li>Microgravity galactic racing on specially designed tracks.</li>
+                    <li>Amusement parks for entertainment and social activities.</li>
+                    <li>Virtusphere VR simulators for interactive movement experiences.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- COMMUNICATION -->
+        <div class="operation-block">
+            <div class="operation-image">
+                <img src="communication.jpg" alt="Communication systems">
+            </div>
+
+            <div class="operation-content">
+                <span class="operation-number">04 / COMMUNICATION</span>
+                <h3>Staying Connected</h3>
+                <ul>
+                    <li>Fibre-optic networks transmit voice, video and telemetry using infrared light pulses.</li>
+                    <li>High-bandwidth communication with resistance to electromagnetic interference.</li>
+                    <li>Deep Space Optical Communication enables long-distance data transfer.</li>
+                    <li>Laser communication links EDNA with Earth.</li>
+                </ul>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- SECTION 07: LIFE & SOCIETY -->
+    <section id="human-factors" class="sections">
+
+        <div class="section-heading">
+            <p class="section-label">07 / HUMAN FACTORS</p>
+
+            <h2>LIFE & SOCIETY</h2>
+            <p class="section-subtitle">
+                Building a community beyond Earth.
+            </p>
+        </div>
+
+        <div class="human-factors-container">
+
+            <!-- GOVERNANCE -->
+            <div class="human-factor-card">
+                <div class="human-factor-image">
+                    <img src="government.jpg" alt="EDNA governance">
+                </div>
+
+                <div class="human-factor-content">
+                    <span class="human-factor-number">01 / GOVERNANCE</span>
+                    <h3>Democracy & Equality</h3>
+                    <ul>
+                        <li>Democratic system built on equality, justice, and self-respect for all citizens.</li>
+                        <li>Constitution guarantees fundamental rights and obligatory privileges for every resident.
+                        </li>
+                        <li>Preamble inspired by the Constitution of India to unite the orbital community.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- HOMES & LIVING -->
+            <div class="human-factor-card">
+                <div class="human-factor-image">
+                    <img src="residential.jpg" alt="Residential facilities in EDNA">
+                </div>
+
+                <div class="human-factor-content">
+                    <span class="human-factor-number">02 / RESIDENTIAL FACILITIES</span>
+                    <h3>Homes & Living</h3>
+                    <ul>
+                        <li>Business-class mansions crafted for luxury living within the residential tori.</li>
+                        <li>Multi-level villas featuring two spacious rooms across each of three floors.</li>
+                        <li>Bungalows and modern apartments offering comfortable homes for diverse lifestyles.</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+    <!-- ========================
+         SECTION 08 — ECONOMICS
+         ======================== -->
+    <section id="economics" class="sections">
+
+        <!-- 1. Reuse your existing heading pattern -->
+        <div class="section-heading">
+            <p class="section-label">08 / ECONOMICS</p>
+            <h2>THE ECONOMICS OF EDNA</h2>
+            <p class="section-subtitle">
+                The financial framework behind building a new world.
+            </p>
+        </div>
+
+        <!-- 2. Centerpiece total cost banner -->
+        <div class="economics-total">
+            <span class="total-label">TOTAL PROJECTED COST</span>
+            <h3 class="total-amount">$971.7B</h3>
+            <p class="total-sub">USD · Projected Phase 1 &amp; 2 Investment</p>
+        </div>
+
+        <!-- 3. Two-column wrapper: Left = Cost Bars, Right = Strategy Text -->
+        <div class="economics-layout">
+
+            <div class="economics-column">
+                <span class="economics-col-label">01 / COST BREAKDOWN</span>
+
+                <div class="cost-list">
+                    <div class="cost-item">
+                        <div class="cost-info">
+                            <span class="cost-name">Sirius Miner &amp; Deep Space Logistics</span>
+                            <span class="cost-value">$250.0B</span>
+                        </div>
+                        <div class="cost-bar-track">
+                            <div class="cost-bar-fill" style="width: 100%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="cost-item">
+                        <div class="cost-info">
+                            <span class="cost-name">Life Support &amp; Climate Systems</span>
+                            <span class="cost-value">$180.4B</span>
+                        </div>
+                        <div class="cost-bar-track">
+                            <div class="cost-bar-fill" style="width: 72%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="cost-item">
+                        <div class="cost-info">
+                            <span class="cost-name">Internal Construction &amp; Architecture</span>
+                            <span class="cost-value">$150.0B</span>
+                        </div>
+                        <div class="cost-bar-track">
+                            <div class="cost-bar-fill" style="width: 60%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="cost-item">
+                        <div class="cost-info">
+                            <span class="cost-name">Agriculture (Biosphere &amp; Earth Soil)</span>
+                            <span class="cost-value">$120.6B</span>
+                        </div>
+                        <div class="cost-bar-track">
+                            <div class="cost-bar-fill" style="width: 48%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="cost-item">
+                        <div class="cost-info">
+                            <span class="cost-name">External Construction Assembly</span>
+                            <span class="cost-value">$105.0B</span>
+                        </div>
+                        <div class="cost-bar-track">
+                            <div class="cost-bar-fill" style="width: 42%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="cost-item">
+                        <div class="cost-info">
+                            <span class="cost-name">Transportation (Maglev &amp; PRT)</span>
+                            <span class="cost-value">$85.2B</span>
+                        </div>
+                        <div class="cost-bar-track">
+                            <div class="cost-bar-fill" style="width: 34%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="cost-item">
+                        <div class="cost-info">
+                            <span class="cost-name">Radiation Shielding Systems</span>
+                            <span class="cost-value">$45.5B</span>
+                        </div>
+                        <div class="cost-bar-track">
+                            <div class="cost-bar-fill" style="width: 18%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="cost-item">
+                        <div class="cost-info">
+                            <span class="cost-name">Recreation &amp; Public Services</span>
+                            <span class="cost-value">$35.0B</span>
+                        </div>
+                        <div class="cost-bar-track">
+                            <div class="cost-bar-fill" style="width: 14%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="economics-caption">Where the project investment goes.</p>
+            </div>
+
+            <div class="economics-column">
+                <span class="economics-col-label">02 / ECONOMIC STRATEGY</span>
+
+                <div class="strategy-list">
+                    <div class="strategy-item">
+                        <h4>01. In-Situ Resource Utilization (ISRU)</h4>
+                        <p>
+                            Steel and titanium for EDNA's massive hulls are mined and refined directly
+                            from Asteroid 16-Psyche, keeping raw structural material cost near zero.
+                        </p>
+                    </div>
+
+                    <div class="strategy-item">
+                        <h4>02. Targeted Earth Launches</h4>
+                        <p>
+                            Instead of launching bulk metal from Earth, funding focuses on R&amp;D,
+                            deploying Sirius, precision electronics, life-support hardware, and organic soil.
+                        </p>
+                    </div>
+
+                    <div class="strategy-item">
+                        <h4>03. Energy &amp; Mineral Return</h4>
+                        <p>
+                            Surplus PETE solar power is beamed as microwaves via Solar Power Satellites (SPS)
+                            to Earth ground stations, helping offset long-term development costs.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="strategy-callout">
+                    <span class="callout-highlight">SAVES TENS OF TRILLIONS</span>
+                    <p>
+                        Building EDNA using only Earth-launched materials would cost tens of trillions
+                        of dollars—asteroid mining makes the $971.7B budget achievable.
+                    </p>
+                </div>
+
+                <p class="economics-caption">Resource utilization and energy transfer.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ========================
+         SECTION 09 — CONCLUSION
+         ======================== -->
+    <section id="conclusion" class="sections">
+
+        <div class="conclusion-card">
+            <p class="section-label">09 / CONCLUSION</p>
+            <h2>A NEW CHAPTER BEYOND EARTH.</h2>
+
+            <blockquote class="conclusion-quote">
+                “Everything begins with inspiration—and the attitude that impossible is nothing.”
+            </blockquote>
+
+            <p class="conclusion-text">
+                Like assembling the pieces of a mosaic, EDNA 2.0 brings together orbital engineering,
+                closed-loop life support, asteroid mining, and human society into one self-sustaining home
+                for 35,000 residents. Built from curiosity, teamwork, and countless iterations, this project
+                reflects our belief that a mind stretched by reasoning never stops thinking beyond Earth.
+            </p>
+
+            <a href="#" class="conclusion-btn">Back to Top <span>↑</span></a>
+        </div>
+
+    </section>
+
+    <!-- ========================
+                FOOTER
+         ======================== -->
+         
+    <footer class="site-footer">
+        <div class="footer-brand">
+            <a href="#" class="nav-logo">EDNA<span>.</span></a>
+            <p>A self-sustaining orbital settlement concept inspired by the NASA Ames Space Settlement Contest.</p>
+        </div>
+
+        <div class="footer-links">
+            <a href="#mission">Mission</a>
+            <a href="#settlement">Settlement</a>
+            <a href="#psyche">Resources</a>
+            <a href="#construction">Construction</a>
+            <a href="#life">Life</a>
+            <a href="#operations">Operations</a>
+            <a href="#human-factors">Society</a>
+            <a href="#economics">Economics</a>
+        </div>
+
+        <p class="footer-note">Project EDNA 2.0 · Independent Student Concept (Not affiliated with NASA)</p>
+    </footer>
 
 
     <script src="script.js"></script>
